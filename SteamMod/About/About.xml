@@ -3,8 +3,8 @@
   <Name>Giftgas-Eskalation</Name>
   <Author>Bonbonkocher</Author>
   <Version>1.0.0</Version>
-  <Description>Skaliert den Lungenschaden durch giftige Gase (Mensch: POL + VOL, Zrilianer: POL + O2) in konfigurierbaren Prozentstufen ab einem einstellbaren Mindestdruck. Benötigt BepInEx und StationeersLaunchPad.</Description>
-  <WorkshopHandle>0</WorkshopHandle>
+  <Description>Skaliert den Lungenschaden durch giftige Gase (Mensch: POL + VOL, Zrilianer: POL + O2) in konfigurierbaren Prozentstufen ab einem einstellbaren Mindestdruck. BenÃƒÂ¶tigt BepInEx und StationeersLaunchPad.</Description>
+  <WorkshopHandle>3849298485</WorkshopHandle>
   <Tags>
     <Tag>StationeersLaunchPad</Tag>
     <Tag>BepInEx</Tag>
