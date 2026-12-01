@@ -1,0 +1,24 @@
+# Ordner ignorieren
+zip/
+bin/
+obj/
+.vs/
+steamcmd/
+Scripts/
+Diff_Results/
+Diff_Translation/
+#StationeersDE/
+#StationeersEN/
+#StationeersEN_OLD/
+
+# Bestimmte Dateitypen ignorieren
+*.git
+*.zip
+*.bat
+*.ps1
+*.bak
+*.vdf
+*.user
+
+# Die gitignore selbst (optional)
+#.gitignore
