@@ -30,7 +30,7 @@ function Save-Config ($cfg) {
 
 function Get-SteamCmdPath {
     # 1. Fester relativer Pfad: github_projekte\steam\steamcmd\steamcmd.exe
-    $relativPfad = [System.IO.Path]::GetFullPath((Join-Path $PROJEKT_ROOT "..\steamcmd\steamcmd.exe"))
+    $relativPfad = [System.IO.Path]::GetFullPath((Join-Path $PROJEKT_ROOT "..\..\steamcmd\steamcmd.exe"))
     if (Test-Path $relativPfad) { return $relativPfad }
 
     # 2. Lokale Fallback-Config pruefen
@@ -225,6 +225,7 @@ while ($true) {
             if (-not $steamNotes) { $steamNotes = $letzteNachricht }
             if (-not $steamNotes) { $steamNotes = "Update v$vollVersion" }
 
+            $steamNotesClean = $steamNotes -replace '"', "'"
             $vdfContent = @"
 "workshopitem"
 {
@@ -241,6 +242,18 @@ while ($true) {
             if ($steamCmdExe) {
                 Write-Host "Nutze SteamCMD: $steamCmdExe" -ForegroundColor Cyan
                 Start-Process -FilePath $steamCmdExe -ArgumentList "+login $($config.steam.login)", "+workshop_build_item `"$VDF_PFAD`"", "+quit" -Wait
+				
+				# Steam-Client sauber neu starten, um Session nach SteamCMD-Login wiederherzustellen
+                $steamCmd = Get-Command "steam.exe" -ErrorAction SilentlyContinue
+                $steamExe = if ($steamCmd) { $steamCmd.Source } else { "D:\Steam\steam.exe" }
+
+                if ((Get-Process -Name "steam" -ErrorAction SilentlyContinue) -and (Test-Path $steamExe)) {
+                    Write-Host "Starte Steam-Client neu, um Verbindung wiederherzustellen..." -ForegroundColor Cyan
+                    Start-Process -FilePath $steamExe -ArgumentList "-shutdown"
+                    Wait-Process -Name "steam" -Timeout 15 -ErrorAction SilentlyContinue
+                    Start-Process -FilePath $steamExe -ArgumentList "-silent"
+                }
+				
                 $letzteAktion = "Steam Update erledigt"
             } else {
                 Write-Host "SteamCMD wurde weder unter '..\steamcmd\steamcmd.exe' noch im PATH gefunden!" -ForegroundColor Red
