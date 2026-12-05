@@ -1,0 +1,24 @@
+{
+  "projectName": "GiftgasEskalation",
+  "modType": "csharp-mod",
+  "modFolder": "mod",
+  "version": {
+    "versionGame": "0.2.6429.27802",
+    "versionProjekt": "1.0.0"
+  },
+  "steam": {
+    "enabled": true,
+    "steamName": "Giftgas-Eskalation",
+    "login": "Bonbonkocher",
+    "appId": "544550",
+    "workshopId": "3849298485"
+  },
+  "zips": {
+    "buildModZip": true,
+    "buildGameOverrideZip": false
+  },
+  "csharp": {
+    "enabled": true,
+    "csprojPath": "src/GiftgasEskalation.csproj"
+  }
+}

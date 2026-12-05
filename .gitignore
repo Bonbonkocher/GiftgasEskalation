@@ -1,24 +1,15 @@
-# Ordner ignorieren
-zip/
+# Build- & Temp-Ordner vom Helfer-Skript
+/zip/
+/temp/
+update_mod.vdf
+tools/local.config.json
+
+# Visual Studio / C# Build-Reste
 bin/
 obj/
 .vs/
-steamcmd/
-Scripts/
-Diff_Results/
-Diff_Translation/
-#StationeersDE/
-#StationeersEN/
-#StationeersEN_OLD/
-
-# Bestimmte Dateitypen ignorieren
-*.git
-*.zip
-*.bat
-*.ps1
-*.bak
-*.vdf
 *.user
 
-# Die gitignore selbst (optional)
-#.gitignore
+# Windows-Systemdateien
+Thumbs.db
+desktop.ini
