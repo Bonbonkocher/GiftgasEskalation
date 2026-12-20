@@ -225,14 +225,14 @@ while ($true) {
             if (-not $steamNotes) { $steamNotes = $letzteNachricht }
             if (-not $steamNotes) { $steamNotes = "Update v$vollVersion" }
 
-            $steamNotesClean = $steamNotes -replace '"', "'"
+            $steamNotesClean = ($steamNotes -replace '"', "'") -replace "`r?`n", " "
             $vdfContent = @"
 "workshopitem"
 {
  "appid"              "$($config.steam.appId)"
  "publishedfileid"    "$($config.steam.workshopId)"
  "contentfolder"      "$modOrdnerPfad"
- "changenotes"        "$steamNotes"
+ "changenotes"        "$steamNotesClean"
 }
 "@
             $utf8NoBom = New-Object System.Text.UTF8Encoding $false
