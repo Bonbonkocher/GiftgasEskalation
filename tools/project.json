@@ -3,7 +3,11 @@
     "modType":  "csharp-mod",
     "modFolder":  "mod",
     "version":  {
+<<<<<<< HEAD
                     "versionGame":  "0.2.6437.27829",
+=======
+                    "versionGame":  "0.2.6429.27802",
+>>>>>>> a6655eb60e95d5c63ae0b5c1f0afd05d0a0c8907
                     "versionProjekt":  "1.0.1"
                 },
     "steam":  {
