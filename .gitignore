@@ -1,8 +1,12 @@
 # Build- & Temp-Ordner vom Helfer-Skript
 /zip/
 /temp/
+tools/log/
+
+# dateien vom Helfer-Skript
 update_mod.vdf
 tools/local.config.json
+tools/*.log
 
 # Visual Studio / C# Build-Reste
 bin/
